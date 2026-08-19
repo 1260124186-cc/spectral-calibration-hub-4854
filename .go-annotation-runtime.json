@@ -1,0 +1,42 @@
+{
+  "shape": "backend",
+  "service": {
+    "command": "PORT=18082 go run ./cmd/spectralhub",
+    "startup_timeout_seconds": 20,
+    "health": {"url": "http://127.0.0.1:18082/healthz", "method": "GET", "status": 200, "contains": "ok"},
+    "api": {"url": "http://127.0.0.1:18082/runs/run-0001/report", "method": "GET", "status": 200, "contains": "decision"}
+  },
+  "workflow_checks": [
+    {
+      "workflow_id": "create-run",
+      "url": "http://127.0.0.1:18082/runs",
+      "method": "POST",
+      "body": "{\"title\":\"runtime-canary\",\"reference_source\":\"argon-lamp\",\"bands\":[\"blue\"],\"window_start\":\"2026-08-19T08:00:00Z\",\"window_end\":\"2026-08-19T09:00:00Z\"}",
+      "status": 201,
+      "contains": "planned"
+    },
+    {
+      "workflow_id": "configure-detector",
+      "url": "http://127.0.0.1:18082/runs/run-0001/detectors",
+      "method": "POST",
+      "body": "{\"serial\":\"runtime-detector\",\"band\":\"red\",\"channels\":2,\"enabled\":true}",
+      "status": 201,
+      "contains": "ready"
+    },
+    {
+      "workflow_id": "evaluate-quality",
+      "url": "http://127.0.0.1:18082/runs/run-0001/report",
+      "method": "GET",
+      "status": 200,
+      "contains": "decision"
+    },
+    {
+      "workflow_id": "publish-handoff",
+      "url": "http://127.0.0.1:18082/runs/run-0001/publish",
+      "method": "POST",
+      "body": "{}",
+      "status": 200,
+      "contains": "published"
+    }
+  ]
+}

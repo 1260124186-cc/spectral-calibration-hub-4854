@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "name": "spectral-calibration-hub",
+  "summary": "面向实验室光谱标定批次的本地 HTTP 协调服务，管理探测器配置、参考读数、质量评估和交接发布。",
+  "user_roles": ["实验操作员", "质量审阅员", "交接协调员"],
+  "entities": [
+    {"name": "CalibrationRun", "purpose": "描述一次参考光源标定批次及其生命周期"},
+    {"name": "Detector", "purpose": "描述可写入读数的探测器配置"},
+    {"name": "Reading", "purpose": "记录探测器在指定波段的参考信号"},
+    {"name": "QualityAssessment", "purpose": "保存按波段聚合的质量结论"},
+    {"name": "HandoffReport", "purpose": "提供发布前的结构化交接快照"}
+  ],
+  "workflows": [
+    {
+      "id": "create-run",
+      "name": "建立标定批次",
+      "actor": "实验操作员",
+      "entry": "POST /runs",
+      "steps": ["提交参考光源、目标波段和观测窗口", "校验字段并生成 planned 批次", "返回批次标识和初始状态"],
+      "success": "返回 201 与 planned 状态批次",
+      "failure": "重复标题、空波段或倒置时间范围返回 400",
+      "verification": "服务运行时对 POST /runs 执行 JSON 请求并检查 planned 响应"
+    },
+    {
+      "id": "configure-detector",
+      "name": "配置探测器并开始采集",
+      "actor": "实验操作员",
+      "entry": "POST /runs/{id}/detectors",
+      "steps": ["校验批次仍可配置", "校验序列号、波段和通道数", "保存启用探测器并把批次转为 collecting"],
+      "success": "启用探测器可被列出，批次进入 collecting",
+      "failure": "重复序列号、无效通道数或已发布批次返回 400",
+      "verification": "服务运行时向演示批次登记探测器并检查 collecting 响应"
+    },
+    {
+      "id": "evaluate-quality",
+      "name": "录入读数并评估质量",
+      "actor": "质量审阅员",
+      "entry": "POST /runs/{id}/evaluate",
+      "steps": ["读取已登记探测器和读数", "按目标波段聚合均值与偏差", "生成 ready 或 blocked 评估结论"],
+      "success": "完整且一致的样本产生 ready 结论",
+      "failure": "缺失波段、样本过少或离群读数产生 blocked 结论",
+      "verification": "服务运行时请求演示批次报告并确认其中包含质量决策"
+    },
+    {
+      "id": "publish-handoff",
+      "name": "生成交接报告并发布",
+      "actor": "交接协调员",
+      "entry": "POST /runs/{id}/publish",
+      "steps": ["读取 ready 批次的评估", "生成交接报告摘要", "冻结批次为 published"],
+      "success": "ready 批次发布后报告保持可读取",
+      "failure": "未 ready 的批次拒绝发布，发布后拒绝继续写入",
+      "verification": "单元测试验证发布条件和发布后的只读边界"
+    }
+  ],
+  "module_plan": [
+    {"package": "internal/domain", "workflow_ids": ["create-run", "configure-detector", "evaluate-quality", "publish-handoff"]},
+    {"package": "internal/repository", "workflow_ids": ["create-run", "configure-detector", "evaluate-quality", "publish-handoff"]},
+    {"package": "internal/service", "workflow_ids": ["create-run", "configure-detector", "evaluate-quality", "publish-handoff"]},
+    {"package": "internal/httpapi", "workflow_ids": ["create-run", "configure-detector", "evaluate-quality", "publish-handoff"]},
+    {"package": "cmd/spectralhub", "workflow_ids": ["create-run", "configure-detector", "evaluate-quality"]}
+  ],
+  "interfaces": [
+    {"name": "create run API", "method": "POST", "path": "/runs", "workflow_ids": ["create-run"]},
+    {"name": "detector API", "method": "POST", "path": "/runs/{id}/detectors", "workflow_ids": ["configure-detector"]},
+    {"name": "quality API", "method": "POST", "path": "/runs/{id}/evaluate", "workflow_ids": ["evaluate-quality"]},
+    {"name": "handoff API", "method": "POST", "path": "/runs/{id}/publish", "workflow_ids": ["publish-handoff"]}
+  ]
+}
