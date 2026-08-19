@@ -14,7 +14,7 @@ func (s *Service) RegisterDetector(runID string, input RegisterDetectorInput) (d
 	if err := validateDetectorInput(run, input); err != nil {
 		return domain.Detector{}, domain.CalibrationRun{}, err
 	}
-	detector := domain.Detector{ID: s.ids.Next("detector"), RunID: runID, Serial: strings.ToUpper(normalizeText(input.Serial)), Band: normalizeBand(input.Band), Channels: input.Channels, Enabled: input.Enabled}
+	detector := domain.Detector{ID: s.ids.Next("detector"), RunID: runID, Serial: strings.ToUpper(normalizeText(input.Serial)), Band: NormalizeBand(input.Band), Channels: input.Channels, Enabled: input.Enabled}
 	if err := s.store.CreateDetector(detector); err != nil {
 		return domain.Detector{}, domain.CalibrationRun{}, err
 	}

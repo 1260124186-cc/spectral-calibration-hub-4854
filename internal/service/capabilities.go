@@ -26,5 +26,5 @@ func (s *Service) HasCollectionCapability(runID string, band string) (bool, erro
 	if err != nil {
 		return false, err
 	}
-	return matrix.AvailableForBand(normalizeBand(band)) > 0, nil
+	return matrix.AvailableForBand(NormalizeBand(band)) > 0, nil
 }

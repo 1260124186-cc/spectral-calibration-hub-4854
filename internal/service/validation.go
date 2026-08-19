@@ -9,7 +9,9 @@ import (
 )
 
 func normalizeText(value string) string { return strings.TrimSpace(value) }
-func normalizeBand(value string) string { return strings.ToLower(normalizeText(value)) }
+
+// NormalizeBand 规范化波段名：去除前后空白并转小写，作为系统统一约定
+func NormalizeBand(value string) string { return strings.ToLower(normalizeText(value)) }
 
 func validateRunInput(input CreateRunInput) error {
 	if len(normalizeText(input.Title)) < 3 {
@@ -23,7 +25,7 @@ func validateRunInput(input CreateRunInput) error {
 	}
 	seen := map[string]bool{}
 	for _, band := range input.Bands {
-		normalized := normalizeBand(band)
+		normalized := NormalizeBand(band)
 		if normalized == "" {
 			return fmt.Errorf("band cannot be empty")
 		}
@@ -48,7 +50,7 @@ func validateDetectorInput(run domain.CalibrationRun, input RegisterDetectorInpu
 	if input.Channels <= 0 || input.Channels > 128 {
 		return fmt.Errorf("channels must be between 1 and 128")
 	}
-	if !run.HasBand(normalizeBand(input.Band)) {
+	if !run.HasBand(NormalizeBand(input.Band)) {
 		return fmt.Errorf("detector band %q is not configured for this run", input.Band)
 	}
 	return nil

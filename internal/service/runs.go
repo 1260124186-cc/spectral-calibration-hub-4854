@@ -13,7 +13,7 @@ func (s *Service) CreateRun(input CreateRunInput) (domain.CalibrationRun, error)
 	now := s.clock.Now()
 	bands := make([]string, 0, len(input.Bands))
 	for _, band := range input.Bands {
-		bands = append(bands, normalizeBand(band))
+		bands = append(bands, NormalizeBand(band))
 	}
 	run := domain.CalibrationRun{ID: s.ids.Next("run"), Title: strings.TrimSpace(input.Title), ReferenceSource: strings.TrimSpace(input.ReferenceSource), Bands: bands, WindowStart: input.WindowStart.UTC(), WindowEnd: input.WindowEnd.UTC(), Status: domain.StatusPlanned, CreatedAt: now, UpdatedAt: now}
 	if err := s.store.CreateRun(run); err != nil {
