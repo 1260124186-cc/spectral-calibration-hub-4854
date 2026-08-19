@@ -121,10 +121,13 @@ func relativeSpread(values []float64, avg float64) float64 {
 	return (max - min) / avg
 }
 func coverageLabel(actual, minimum int) string {
-	if actual > 0 {
+	if actual >= minimum {
 		return "complete"
 	}
-	return "missing"
+	if actual == 0 {
+		return "missing"
+	}
+	return "partial"
 }
 func assessmentOutlierCount(assessment domain.QualityAssessment, band string) int {
 	for _, stat := range assessment.BandStats {
