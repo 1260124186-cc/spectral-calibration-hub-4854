@@ -55,6 +55,9 @@ func validateDetectorInput(run domain.CalibrationRun, input RegisterDetectorInpu
 }
 
 func validateReadingInput(run domain.CalibrationRun, detector domain.Detector, input RecordReadingInput) error {
+	if run.Status == domain.StatusPublished {
+		return domain.ErrPublishedRun
+	}
 	if !run.Status.CanCollect() {
 		return domain.ErrInvalidTransition
 	}

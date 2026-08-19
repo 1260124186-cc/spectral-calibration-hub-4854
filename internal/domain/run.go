@@ -43,7 +43,7 @@ func (r CalibrationRun) IsNearWindow(observed time.Time) bool {
 }
 
 func (r *CalibrationRun) MarkCollecting(now time.Time) {
-	if r.Status == StatusPlanned || r.Status == StatusPublished {
+	if r.Status == StatusPlanned {
 		r.Status = StatusCollecting
 		r.UpdatedAt = now
 	}
