@@ -31,7 +31,7 @@ func (s *Server) handleRecordReading(w http.ResponseWriter, r *http.Request, run
 		return
 	}
 	s.audit(runID, domain.EventReadingRecorded, "operator", "recorded reading for band "+reading.Band)
-	writeJSON(w, http.StatusCreated, map[string]any{"reading": reading})
+	writeJSON(w, http.StatusCreated, map[string]any{"reading": reading, "accepted": true})
 }
 func (s *Server) handleListReadings(w http.ResponseWriter, r *http.Request, runID string) {
 	readings, err := s.service.ListReadings(runID, r.URL.Query().Get("band"))
