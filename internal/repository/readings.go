@@ -7,8 +7,9 @@ import (
 	"github.com/1260124186-cc/spectral-calibration-hub/internal/domain"
 )
 
-func (s *Store) CreateReading(reading domain.Reading) {
+func (s *Store) CreateReading(reading domain.Reading) error {
 	s.WithWrite(func() { s.readings[reading.ID] = reading })
+	return nil
 }
 
 func (s *Store) ListReadings(runID string, band string) []domain.Reading {
