@@ -29,7 +29,7 @@ func (s *Server) handleRegisterDetector(w http.ResponseWriter, r *http.Request, 
 		return
 	}
 	s.audit(runID, domain.EventDetectorRegistered, "operator", "registered detector "+detector.Serial)
-	writeJSON(w, http.StatusCreated, map[string]any{"detector": detector, "status": run.Status, "serial_key": detector.Serial})
+	writeJSON(w, http.StatusCreated, map[string]any{"detector": detector, "status": run.Status})
 }
 func (s *Server) handleListDetectors(w http.ResponseWriter, _ *http.Request, runID string) {
 	detectors, err := s.service.ListDetectors(runID)

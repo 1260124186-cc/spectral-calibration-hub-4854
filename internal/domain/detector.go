@@ -11,7 +11,7 @@ type Detector struct {
 	Enabled  bool   `json:"enabled"`
 }
 
-func (d Detector) NormalizedSerial() string { return strings.TrimSpace(d.Serial) }
+func (d Detector) NormalizedSerial() string { return strings.ToUpper(strings.TrimSpace(d.Serial)) }
 func (d Detector) NormalizedBand() string   { return strings.ToLower(strings.TrimSpace(d.Band)) }
 func (d Detector) SupportsBand(band string) bool {
 	return d.NormalizedBand() == strings.ToLower(strings.TrimSpace(band))
