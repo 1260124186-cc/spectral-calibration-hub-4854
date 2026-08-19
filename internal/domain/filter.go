@@ -9,6 +9,12 @@ type ReadingFilter struct {
 	Maximum    float64 `json:"maximum"`
 }
 
+func (f ReadingFilter) Normalized() ReadingFilter {
+	f.Band = strings.ToLower(strings.TrimSpace(f.Band))
+	f.DetectorID = strings.TrimSpace(f.DetectorID)
+	return f
+}
+
 func (f ReadingFilter) Matches(reading Reading) bool {
 	if f.Band != "" && !strings.EqualFold(f.Band, reading.Band) {
 		return false

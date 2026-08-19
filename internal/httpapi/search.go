@@ -35,7 +35,7 @@ func (s *Server) routeReadingSearch(w http.ResponseWriter, r *http.Request, runI
 }
 
 func readingFilterFromQuery(r *http.Request) (domain.ReadingFilter, error) {
-	filter := domain.ReadingFilter{Band: r.URL.Query().Get("band"), DetectorID: r.URL.Query().Get("detector_id")}
+	filter := domain.ReadingFilter{Band: r.URL.Query().Get("band"), DetectorID: r.URL.Query().Get("detector_id")}.Normalized()
 	var err error
 	if raw := r.URL.Query().Get("minimum"); raw != "" {
 		filter.Minimum, err = strconv.ParseFloat(raw, 64)

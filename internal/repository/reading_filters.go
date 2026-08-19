@@ -7,6 +7,7 @@ import (
 )
 
 func (s *Store) FindReadings(runID string, filter domain.ReadingFilter) []domain.Reading {
+	filter = filter.Normalized()
 	result := []domain.Reading{}
 	s.WithRead(func() {
 		for _, reading := range s.readings {
