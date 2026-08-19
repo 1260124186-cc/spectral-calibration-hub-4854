@@ -15,6 +15,13 @@ func (s *Service) ConfigurePolicy(policy domain.QualityPolicy) error {
 		return err
 	}
 	s.SetQualityPolicy(policy.MinimumSamples, policy.MaximumDeviation)
+	// 策略更新后,旧的评估结论已不再适用,清掉所有仍可重新评估批次的缓存,
+	// 使 Report/Insights 等对外出口在下次访问时按当前规则重新计算;已发布的批次保留其稳定快照。
+	for _, run := range s.store.ListRuns(nil) {
+		if run.Status.CanEvaluate() {
+			s.store.ClearAssessment(run.ID)
+		}
+	}
 	return nil
 }
 
