@@ -15,9 +15,14 @@ type QualityDetail struct {
 }
 
 func (s *Service) QualityDetails(runID string) (QualityDetail, error) {
-	assessment, err := s.Evaluate(runID)
-	if err != nil {
-		return QualityDetail{}, err
+	assessment, ok := s.store.GetAssessment(runID)
+	if !ok {
+		// 仅在尚未评估时才触发评估，避免发布后对已锁定的批次重算写回
+		evaluated, err := s.Evaluate(runID)
+		if err != nil {
+			return QualityDetail{}, err
+		}
+		assessment = evaluated
 	}
 	detail := QualityDetail{RunID: runID, Decision: assessment.Decision, Windows: map[string]domain.ThresholdWindow{}, Checks: map[string][]domain.ThresholdEvaluation{}}
 	for _, stats := range assessment.BandStats {
