@@ -27,6 +27,9 @@ func (s RunStatus) CanEvaluate() bool {
 }
 
 func (s RunStatus) CanPublish() bool { return s == StatusReady }
+func (s RunStatus) CanInspectQuality() bool {
+	return s == StatusCollecting || s == StatusBlocked || s == StatusReady || s == StatusPublished
+}
 
 func ParseStatus(value string) (RunStatus, error) {
 	status := RunStatus(value)

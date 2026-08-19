@@ -15,9 +15,19 @@ type QualityDetail struct {
 }
 
 func (s *Service) QualityDetails(runID string) (QualityDetail, error) {
-	assessment, err := s.Evaluate(runID)
+	run, err := s.store.GetRun(runID)
 	if err != nil {
 		return QualityDetail{}, err
+	}
+	if !run.Status.CanInspectQuality() {
+		return QualityDetail{}, domain.ErrInvalidTransition
+	}
+	assessment, ok := s.StoredAssessment(runID)
+	if !ok {
+		assessment, err = s.Evaluate(runID)
+		if err != nil {
+			return QualityDetail{}, err
+		}
 	}
 	detail := QualityDetail{RunID: runID, Decision: assessment.Decision, Windows: map[string]domain.ThresholdWindow{}, Checks: map[string][]domain.ThresholdEvaluation{}}
 	for _, stats := range assessment.BandStats {

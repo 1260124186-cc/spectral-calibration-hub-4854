@@ -30,6 +30,10 @@ func (s *Service) Evaluate(runID string) (domain.QualityAssessment, error) {
 	return assessment, nil
 }
 
+func (s *Service) StoredAssessment(runID string) (domain.QualityAssessment, bool) {
+	return s.store.GetAssessment(runID)
+}
+
 func (s *Service) calculateBandStats(run domain.CalibrationRun, readings []domain.Reading) ([]domain.BandStats, []string) {
 	byBand := map[string][]float64{}
 	for _, reading := range readings {

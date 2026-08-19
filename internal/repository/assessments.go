@@ -13,4 +13,9 @@ func (s *Store) GetAssessment(runID string) (domain.QualityAssessment, bool) {
 	return assessment, ok
 }
 
+func (s *Store) HasAssessment(runID string) bool {
+	_, ok := s.GetAssessment(runID)
+	return ok
+}
+
 func (s *Store) ClearAssessment(runID string) { s.WithWrite(func() { delete(s.assessments, runID) }) }
