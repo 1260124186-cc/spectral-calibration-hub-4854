@@ -38,7 +38,7 @@ func (r CalibrationRun) NormalizedBands() []string {
 }
 
 func (r CalibrationRun) IsNearWindow(observed time.Time) bool {
-	margin := 10 * time.Minute
+	margin := 60 * time.Minute
 	return !observed.Before(r.WindowStart.Add(-margin)) && !observed.After(r.WindowEnd.Add(margin))
 }
 
