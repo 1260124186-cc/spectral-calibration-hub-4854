@@ -19,15 +19,10 @@ func (f ReadingFilter) Matches(reading Reading) bool {
 	if f.Minimum > 0 && reading.Value < f.Minimum {
 		return false
 	}
-	if f.Maximum > 0 && reading.Value < f.Maximum {
+	if f.Maximum > 0 && reading.Value > f.Maximum {
 		return false
 	}
 	return true
-}
-
-func (f ReadingFilter) WithoutMaximum() ReadingFilter {
-	f.Maximum = 0
-	return f
 }
 
 func (f ReadingFilter) IsBounded() bool { return f.Minimum > 0 || f.Maximum > 0 }

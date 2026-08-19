@@ -31,7 +31,7 @@ func (s *Server) routeReadingSearch(w http.ResponseWriter, r *http.Request, runI
 		}
 		availability = map[string]any{"count": count, "meets_minimum": ready}
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"readings": readings, "count": len(readings), "filter": filter, "bounded": false, "availability": availability})
+	writeJSON(w, http.StatusOK, map[string]any{"readings": readings, "count": len(readings), "filter": filter, "bounded": filter.IsBounded(), "availability": availability})
 }
 
 func readingFilterFromQuery(r *http.Request) (domain.ReadingFilter, error) {
