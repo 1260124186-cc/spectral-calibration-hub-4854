@@ -22,7 +22,7 @@ func (s *Server) routeOverview(w http.ResponseWriter, r *http.Request, runID str
 		writeDomainError(w, err)
 		return
 	}
-	summary, err := s.service.ExportSummary(runID)
+	summary, err := s.service.OverviewSummary(runID)
 	if err != nil {
 		writeDomainError(w, err)
 		return

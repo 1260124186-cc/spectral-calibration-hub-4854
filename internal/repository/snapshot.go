@@ -10,6 +10,14 @@ type Snapshot struct {
 	HasAssessment bool
 }
 
+func (s *Store) PreviewSnapshot(runID string) (Snapshot, error) {
+	run, err := s.GetRun(runID)
+	if err != nil {
+		return Snapshot{}, err
+	}
+	return Snapshot{Run: run, Detectors: s.ListDetectors(runID), Readings: s.ListReadings(runID, "")}, nil
+}
+
 func (s *Store) SnapshotRun(runID string) (Snapshot, error) {
 	run, err := s.GetRun(runID)
 	if err != nil {

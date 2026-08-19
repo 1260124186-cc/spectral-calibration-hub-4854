@@ -24,6 +24,14 @@ func (s *Service) Report(runID string) (domain.HandoffReport, error) {
 	return report, nil
 }
 
+func (s *Service) PreviewSummary(runID string) ([]string, error) {
+	snapshot, err := s.store.PreviewSnapshot(runID)
+	if err != nil {
+		return nil, err
+	}
+	return domain.PreviewSummary(snapshot.Run, snapshot.Detectors, len(snapshot.Readings)), nil
+}
+
 func (s *Service) Publish(runID string) (domain.HandoffReport, error) {
 	report, err := s.Report(runID)
 	if err != nil {

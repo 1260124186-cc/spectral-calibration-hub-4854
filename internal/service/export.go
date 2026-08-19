@@ -37,3 +37,11 @@ func (s *Service) ExportSummary(runID string) (string, error) {
 	}
 	return strings.Join(exported.Report.Summary, "; "), nil
 }
+
+func (s *Service) OverviewSummary(runID string) (string, error) {
+	summary, err := s.PreviewSummary(runID)
+	if err != nil {
+		return "", err
+	}
+	return strings.Join(summary, "; "), nil
+}
