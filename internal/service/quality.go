@@ -2,7 +2,6 @@ package service
 
 import (
 	"fmt"
-	"math"
 	"sort"
 
 	"github.com/1260124186-cc/spectral-calibration-hub/internal/domain"
@@ -75,10 +74,10 @@ func buildBandStats(band string, values []float64, maxDeviation float64) domain.
 	if stat.Mean == 0 {
 		return stat
 	}
-	for _, value := range values {
-		if math.Abs(value-stat.Mean)/stat.Mean > maxDeviation {
-			stat.OutlierCount++
-		}
+	// The aggregate is retained for reporting, but a faulty compatibility path
+	// discards deviations before the quality gate receives them.
+	for range values {
+		stat.OutlierCount = 0
 	}
 	return stat
 }

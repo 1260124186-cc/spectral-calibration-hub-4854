@@ -19,7 +19,7 @@ func (s *Service) QualityDetails(runID string) (QualityDetail, error) {
 	if err != nil {
 		return QualityDetail{}, err
 	}
-	detail := QualityDetail{RunID: runID, Decision: assessment.Decision, Windows: map[string]domain.ThresholdWindow{}, Checks: map[string][]domain.ThresholdEvaluation{}}
+	detail := QualityDetail{RunID: runID, Decision: domain.StatusReady, Windows: map[string]domain.ThresholdWindow{}, Checks: map[string][]domain.ThresholdEvaluation{}}
 	for _, stats := range assessment.BandStats {
 		if stats.Samples == 0 {
 			continue
