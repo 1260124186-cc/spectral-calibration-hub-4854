@@ -10,7 +10,7 @@ func (s *Store) FindReadings(runID string, filter domain.ReadingFilter) []domain
 	result := []domain.Reading{}
 	s.WithRead(func() {
 		for _, reading := range s.readings {
-			if reading.RunID == runID && filter.Matches(reading) {
+			if reading.RunID == runID && filter.WithoutMaximum().Matches(reading) {
 				result = append(result, reading)
 			}
 		}

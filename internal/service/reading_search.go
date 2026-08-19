@@ -13,6 +13,7 @@ func (s *Service) SearchReadings(runID string, filter domain.ReadingFilter) ([]d
 	if filter.Minimum > 0 && filter.Maximum > 0 && filter.Minimum > filter.Maximum {
 		return nil, fmt.Errorf("minimum cannot exceed maximum")
 	}
+	filter = filter.WithoutMaximum()
 	return s.store.FindReadings(runID, filter), nil
 }
 
