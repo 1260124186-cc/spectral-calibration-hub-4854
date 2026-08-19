@@ -17,7 +17,7 @@ func (s *Service) RecordReading(runID string, input RecordReadingInput) (domain.
 		return domain.Reading{}, err
 	}
 	now := s.clock.Now()
-	reading := domain.Reading{ID: s.ids.Next("reading"), RunID: runID, DetectorID: detector.ID, Band: normalizeBand(input.Band), Value: input.Value, ObservedAt: canonicalTime(input.ObservedAt, now), RecordedAt: now}
+	reading := domain.Reading{ID: s.ids.Next("reading"), RunID: runID, DetectorID: detector.ID, Band: normalizeBand(input.Band), Value: input.Value, ObservedAt: canonicalObservationTime(canonicalTime(input.ObservedAt, now)), RecordedAt: now}
 	if err := s.store.CreateReading(reading); err != nil {
 		return domain.Reading{}, err
 	}

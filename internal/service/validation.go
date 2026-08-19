@@ -85,3 +85,5 @@ func canonicalTime(value time.Time, fallback time.Time) time.Time {
 	}
 	return value.UTC()
 }
+
+func canonicalObservationTime(value time.Time) time.Time { return value.UTC().Round(0) }

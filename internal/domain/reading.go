@@ -12,6 +12,10 @@ type Reading struct {
 	RecordedAt time.Time `json:"recorded_at"`
 }
 
+func (r Reading) SameObservation(other Reading) bool {
+	return r.RunID == other.RunID && r.DetectorID == other.DetectorID && r.ObservedAt.Equal(other.ObservedAt)
+}
+
 type BandStats struct {
 	Band         string  `json:"band"`
 	Samples      int     `json:"samples"`

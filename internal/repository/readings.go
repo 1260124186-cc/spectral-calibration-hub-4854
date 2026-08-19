@@ -8,8 +8,17 @@ import (
 )
 
 func (s *Store) CreateReading(reading domain.Reading) error {
-	s.WithWrite(func() { s.readings[reading.ID] = reading })
-	return nil
+	var err error
+	s.WithWrite(func() {
+		for _, existing := range s.readings {
+			if existing.SameObservation(reading) {
+				err = domain.ErrDuplicateReading
+				return
+			}
+		}
+		s.readings[reading.ID] = reading
+	})
+	return err
 }
 
 func (s *Store) ListReadings(runID string, band string) []domain.Reading {
