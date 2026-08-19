@@ -1,6 +1,9 @@
 package httpapi
 
-import "net/http"
+import (
+	"net/http"
+	"sort"
+)
 
 func (s *Server) routeEvents(w http.ResponseWriter, r *http.Request, runID string) {
 	if r.Method != http.MethodGet {
@@ -12,5 +15,6 @@ func (s *Server) routeEvents(w http.ResponseWriter, r *http.Request, runID strin
 		writeDomainError(w, err)
 		return
 	}
+	sort.SliceStable(events, func(i, j int) bool { return events[i].Before(events[j]) })
 	writeJSON(w, http.StatusOK, map[string]any{"events": events, "count": len(events)})
 }

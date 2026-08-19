@@ -24,3 +24,9 @@ type AuditEvent struct {
 
 func (e AuditEvent) IsForRun(runID string) bool       { return e.RunID == runID }
 func (e AuditEvent) IsAction(action EventAction) bool { return e.Action == action }
+func (e AuditEvent) Before(other AuditEvent) bool {
+	if e.OccurredAt.Equal(other.OccurredAt) {
+		return e.ID < other.ID
+	}
+	return e.OccurredAt.Before(other.OccurredAt)
+}
