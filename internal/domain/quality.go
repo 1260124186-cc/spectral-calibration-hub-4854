@@ -10,6 +10,7 @@ type QualityAssessment struct {
 	EvaluatedAt     time.Time   `json:"evaluated_at"`
 	RequiredPerBand int         `json:"required_per_band"`
 	MaxDeviation    float64     `json:"max_deviation"`
+	Policy          QualityPolicy `json:"policy"`
 }
 
 func (a QualityAssessment) IsReady() bool { return a.Decision == StatusReady }

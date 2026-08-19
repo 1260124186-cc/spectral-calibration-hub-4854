@@ -21,7 +21,7 @@ func (s *Service) Evaluate(runID string) (domain.QualityAssessment, error) {
 	if len(reasons) > 0 {
 		decision = domain.StatusBlocked
 	}
-	assessment := domain.QualityAssessment{RunID: runID, Decision: decision, Reasons: reasons, BandStats: stats, EvaluatedAt: s.clock.Now(), RequiredPerBand: s.minSamples, MaxDeviation: s.maxDeviation}
+	assessment := domain.QualityAssessment{RunID: runID, Decision: decision, Reasons: reasons, BandStats: stats, EvaluatedAt: s.clock.Now(), RequiredPerBand: s.minSamples, MaxDeviation: s.maxDeviation, Policy: s.Policy()}
 	run.MarkEvaluation(decision, assessment.EvaluatedAt)
 	if err := s.store.UpdateRun(run); err != nil {
 		return domain.QualityAssessment{}, err

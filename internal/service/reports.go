@@ -13,7 +13,7 @@ func (s *Service) Report(runID string) (domain.HandoffReport, error) {
 		return domain.HandoffReport{}, err
 	}
 	assessment := snapshot.Assessment
-	if !snapshot.HasAssessment {
+	if !snapshot.HasAssessment || snapshot.Assessment.Policy != s.Policy() {
 		assessment, err = s.Evaluate(runID)
 		if err != nil {
 			return domain.HandoffReport{}, err

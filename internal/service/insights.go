@@ -15,7 +15,7 @@ func (s *Service) Insights(runID string) (domain.RunInsights, error) {
 		return domain.RunInsights{}, err
 	}
 	assessment, ok := s.store.GetAssessment(runID)
-	if !ok {
+	if !ok || assessment.Policy != s.Policy() {
 		assessment, err = s.Evaluate(runID)
 		if err != nil {
 			return domain.RunInsights{}, err
