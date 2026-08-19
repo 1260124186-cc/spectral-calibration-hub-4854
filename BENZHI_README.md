@@ -1,4 +1,4 @@
-# spectral-calibration-hub-4854 Docker 交付说明
+# spectral-calibration-hub__011 Docker 交付说明
 
 ## 项目概览
 - Spectral Calibration Hub 是一个本地 Go HTTP 服务，用于协调实验室中的光谱标定批次。实验操作员创建批次并配置探测器，录入参考光源读数；质量审阅员检查样本覆盖和偏差；交接协调员在批次准备完成后获取稳定的交接报告。
@@ -20,8 +20,8 @@ go run ./cmd/spectralhub
 ## Docker 构建
 
 ```bash
-./build_benzhi_docker.sh spectral-calibration-hub-4854-benzhi linux/amd64
-docker run --rm -it spectral-calibration-hub-4854-benzhi bash
+./build_benzhi_docker.sh spectral-calibration-hub__011-benzhi linux/amd64
+docker run --rm -it spectral-calibration-hub__011-benzhi bash
 ```
 
 ## 环境
