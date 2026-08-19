@@ -35,6 +35,17 @@ func (s *Store) GetDetector(id string) (domain.Detector, error) {
 	return detector, nil
 }
 
+func (s *Store) GetDetectorForRun(id, runID string) (domain.Detector, error) {
+	detector, err := s.GetDetector(id)
+	if err != nil {
+		return domain.Detector{}, err
+	}
+	if !detector.BelongsToRun(runID) {
+		return domain.Detector{}, domain.ErrDetectorNotFound
+	}
+	return detector, nil
+}
+
 func (s *Store) ListDetectors(runID string) []domain.Detector {
 	result := []domain.Detector{}
 	s.WithRead(func() {

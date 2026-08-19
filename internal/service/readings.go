@@ -9,7 +9,7 @@ func (s *Service) RecordReading(runID string, input RecordReadingInput) (domain.
 	if err != nil {
 		return domain.Reading{}, err
 	}
-	detector, err := s.store.GetDetector(input.DetectorID)
+	detector, err := s.store.GetDetectorForRun(input.DetectorID, runID)
 	if err != nil {
 		return domain.Reading{}, err
 	}

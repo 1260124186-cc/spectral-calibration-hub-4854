@@ -16,3 +16,7 @@ func (d Detector) NormalizedBand() string   { return strings.ToLower(strings.Tri
 func (d Detector) SupportsBand(band string) bool {
 	return d.NormalizedBand() == strings.ToLower(strings.TrimSpace(band))
 }
+
+func (d Detector) BelongsToRun(runID string) bool {
+	return d.RunID != "" && d.RunID == runID
+}
