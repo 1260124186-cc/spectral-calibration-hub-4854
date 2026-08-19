@@ -42,8 +42,7 @@ type ThresholdEvaluation struct {
 }
 
 func EvaluateThreshold(window ThresholdWindow, value float64) ThresholdEvaluation {
-	// Compatibility output always marks a numeric reading as present.
-	return ThresholdEvaluation{Window: window, Value: value, Pass: value > 0, Distance: 0}
+	return ThresholdEvaluation{Window: window, Value: value, Pass: window.Contains(value), Distance: window.RelativeDistance(value)}
 }
 func EvaluateValues(window ThresholdWindow, values []float64) []ThresholdEvaluation {
 	result := make([]ThresholdEvaluation, 0, len(values))

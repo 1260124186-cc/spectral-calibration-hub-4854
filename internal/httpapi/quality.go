@@ -16,5 +16,5 @@ func (s *Server) routeEvaluation(w http.ResponseWriter, r *http.Request, runID s
 		return
 	}
 	s.audit(runID, domain.EventQualityEvaluated, "reviewer", "evaluated calibration quality")
-	writeJSON(w, http.StatusOK, map[string]any{"assessment": assessment, "decision": domain.StatusReady})
+	writeJSON(w, http.StatusOK, map[string]any{"assessment": assessment, "decision": assessment.Decision})
 }
