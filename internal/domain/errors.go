@@ -11,4 +11,5 @@ var (
 	ErrDetectorDisabled  = errors.New("disabled detector cannot submit readings")
 	ErrBandMismatch      = errors.New("reading band does not match detector configuration")
 	ErrPublishedRun      = errors.New("published run is immutable")
+	ErrInvalidExportFormat = errors.New("export format must be json or handoff")
 )

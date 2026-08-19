@@ -7,7 +7,8 @@ func (s *Server) routeExport(w http.ResponseWriter, r *http.Request, runID strin
 		writeError(w, http.StatusMethodNotAllowed, "method is not allowed")
 		return
 	}
-	exported, err := s.service.Export(runID, r.URL.Query().Get("format"))
+	format := r.URL.Query().Get("format")
+	exported, err := s.service.Export(runID, format)
 	if err != nil {
 		writeDomainError(w, err)
 		return

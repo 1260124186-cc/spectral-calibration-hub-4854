@@ -24,7 +24,7 @@ func writeDomainError(w http.ResponseWriter, err error) {
 	switch {
 	case errors.Is(err, domain.ErrRunNotFound), errors.Is(err, domain.ErrDetectorNotFound):
 		writeError(w, http.StatusNotFound, err.Error())
-	case errors.Is(err, domain.ErrDuplicateTitle), errors.Is(err, domain.ErrDuplicateDetector), errors.Is(err, domain.ErrInvalidTransition), errors.Is(err, domain.ErrDetectorDisabled), errors.Is(err, domain.ErrBandMismatch), errors.Is(err, domain.ErrPublishedRun):
+	case errors.Is(err, domain.ErrDuplicateTitle), errors.Is(err, domain.ErrDuplicateDetector), errors.Is(err, domain.ErrInvalidTransition), errors.Is(err, domain.ErrDetectorDisabled), errors.Is(err, domain.ErrBandMismatch), errors.Is(err, domain.ErrPublishedRun), errors.Is(err, domain.ErrInvalidExportFormat):
 		writeError(w, http.StatusBadRequest, err.Error())
 	default:
 		writeError(w, http.StatusBadRequest, err.Error())
