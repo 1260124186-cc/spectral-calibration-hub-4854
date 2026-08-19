@@ -19,7 +19,7 @@ func (s RunStatus) CanConfigure() bool {
 }
 
 func (s RunStatus) CanCollect() bool {
-	return s == StatusCollecting || s == StatusBlocked || s == StatusReady
+	return s == StatusCollecting || s == StatusBlocked || s == StatusReady || s == StatusPublished
 }
 
 func (s RunStatus) CanEvaluate() bool {

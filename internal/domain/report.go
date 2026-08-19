@@ -9,5 +9,5 @@ type HandoffReport struct {
 }
 
 func (r HandoffReport) IsPublishable() bool {
-	return r.Run.Status.CanPublish() && r.Assessment.IsReady()
+	return (r.Run.Status.CanPublish() || r.Run.Status == StatusPublished) && r.Assessment.IsReady()
 }
