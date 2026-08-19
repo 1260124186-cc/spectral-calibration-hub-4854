@@ -73,8 +73,8 @@ func validateReadingInput(run domain.CalibrationRun, detector domain.Detector, i
 	if !run.IsNearWindow(input.ObservedAt) {
 		return fmt.Errorf("observed_at must be within the observation window margin")
 	}
-	if detector.RunID == "" {
-		return fmt.Errorf("detector must be assigned to a run")
+	if detector.RunID != run.ID {
+		return domain.ErrDetectorNotInRun
 	}
 	return nil
 }

@@ -10,5 +10,6 @@ var (
 	ErrInvalidTransition = errors.New("run state does not allow this operation")
 	ErrDetectorDisabled  = errors.New("disabled detector cannot submit readings")
 	ErrBandMismatch      = errors.New("reading band does not match detector configuration")
+	ErrDetectorNotInRun  = errors.New("detector does not belong to this run")
 	ErrPublishedRun      = errors.New("published run is immutable")
 )
