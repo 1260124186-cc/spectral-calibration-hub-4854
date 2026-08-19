@@ -49,6 +49,13 @@ func (r *CalibrationRun) MarkCollecting(now time.Time) {
 	}
 }
 
+func (r *CalibrationRun) ReopenCollection(now time.Time) {
+	if r.Status == StatusBlocked || r.Status == StatusReady {
+		r.Status = StatusCollecting
+		r.UpdatedAt = now
+	}
+}
+
 func (r *CalibrationRun) MarkEvaluation(status RunStatus, now time.Time) {
 	r.Status = status
 	r.UpdatedAt = now

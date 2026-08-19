@@ -27,3 +27,12 @@ func (s *Service) SetQualityPolicy(minSamples int, maxDeviation float64) {
 		s.maxDeviation = maxDeviation
 	}
 }
+
+func (s *Service) reopenCollection(run *domain.CalibrationRun) error {
+	run.ReopenCollection(s.clock.Now())
+	if err := s.store.UpdateRun(*run); err != nil {
+		return err
+	}
+	s.store.ResetAssessment(run.ID)
+	return nil
+}

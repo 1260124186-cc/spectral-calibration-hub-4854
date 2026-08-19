@@ -23,6 +23,9 @@ func (s *Service) RegisterDetector(runID string, input RegisterDetectorInput) (d
 		if err := s.store.UpdateRun(run); err != nil {
 			return domain.Detector{}, domain.CalibrationRun{}, err
 		}
+		if err := s.reopenCollection(&run); err != nil {
+			return domain.Detector{}, domain.CalibrationRun{}, err
+		}
 	}
 	return detector, run, nil
 }
