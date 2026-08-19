@@ -12,10 +12,5 @@ func (s *Server) routeMetrics(w http.ResponseWriter, r *http.Request, runID stri
 		writeDomainError(w, err)
 		return
 	}
-	complete, err := s.service.CollectionComplete(runID)
-	if err != nil {
-		writeDomainError(w, err)
-		return
-	}
-	writeJSON(w, http.StatusOK, map[string]any{"metrics": metrics, "collection_complete": complete})
+	writeJSON(w, http.StatusOK, map[string]any{"metrics": metrics, "collection_complete": metrics.IsCollectionComplete() && metrics.HasEnabledDetectors()})
 }

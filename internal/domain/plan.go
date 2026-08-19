@@ -107,7 +107,14 @@ func (p CollectionPlan) Progress(readings []Reading) PlanProgress {
 			missing = append(missing, fmt.Sprintf("%s sample %d", band, counts[band]+ordinal))
 		}
 	}
-	recorded := len(readings)
+	recorded := 0
+	for _, band := range p.Bands() {
+		if counts[band] > p.Policy.MinimumSamples {
+			recorded += p.Policy.MinimumSamples
+			continue
+		}
+		recorded += counts[band]
+	}
 	percent := 0.0
 	if p.ExpectedReadings() > 0 {
 		percent = float64(recorded) * 100 / float64(p.ExpectedReadings())
@@ -116,4 +123,18 @@ func (p CollectionPlan) Progress(readings []Reading) PlanProgress {
 		}
 	}
 	return PlanProgress{Expected: p.ExpectedReadings(), Recorded: recorded, Missing: missing, Percent: percent}
+}
+
+func (p CollectionPlan) CompletedBands(readings []Reading) int {
+	counts := map[string]int{}
+	for _, reading := range readings {
+		counts[reading.Band]++
+	}
+	completed := 0
+	for _, band := range p.Bands() {
+		if counts[band] >= p.Policy.MinimumSamples {
+			completed++
+		}
+	}
+	return completed
 }
