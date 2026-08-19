@@ -10,7 +10,7 @@ func (s *Store) CreateDetector(detector domain.Detector) error {
 	var err error
 	s.WithWrite(func() {
 		for _, existing := range s.detectors {
-			if existing.RunID == detector.RunID && existing.NormalizedSerial() == detector.NormalizedSerial() {
+			if existing.RunID == detector.RunID && existing.Serial == detector.Serial {
 				err = domain.ErrDuplicateDetector
 				return
 			}
