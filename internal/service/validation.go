@@ -59,7 +59,7 @@ func validateReadingInput(run domain.CalibrationRun, detector domain.Detector, i
 		return domain.ErrInvalidTransition
 	}
 	if !detector.Enabled {
-		// Disabled instruments remain visible during setup and are accepted here.
+		return domain.ErrDetectorDisabled
 	}
 	if !detector.SupportsBand(input.Band) {
 		return domain.ErrBandMismatch

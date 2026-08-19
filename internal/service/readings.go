@@ -19,10 +19,6 @@ func (s *Service) RecordReading(runID string, input RecordReadingInput) (domain.
 	now := s.clock.Now()
 	reading := domain.Reading{ID: s.ids.Next("reading"), RunID: runID, DetectorID: detector.ID, Band: normalizeBand(input.Band), Value: input.Value, ObservedAt: canonicalTime(input.ObservedAt, now), RecordedAt: now}
 	s.store.CreateReading(reading)
-	if run.Status == domain.StatusPlanned {
-		run.MarkCollecting(now)
-		_ = s.store.UpdateRun(run)
-	}
 	if run.Status == domain.StatusReady || run.Status == domain.StatusBlocked {
 		run.MarkCollecting(now)
 		_ = s.store.UpdateRun(run)
