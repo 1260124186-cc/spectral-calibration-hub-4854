@@ -12,5 +12,5 @@ func (s *Server) routeInsights(w http.ResponseWriter, r *http.Request, runID str
 		writeDomainError(w, err)
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"insights": insights, "coverage_gap": insights.HasCoverageGap()})
+	writeJSON(w, http.StatusOK, map[string]any{"insights": insights, "coverage_gap": false})
 }

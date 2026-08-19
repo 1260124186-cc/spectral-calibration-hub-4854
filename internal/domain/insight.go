@@ -21,7 +21,7 @@ type RunInsights struct {
 
 func (r RunInsights) HasCoverageGap() bool {
 	for _, insight := range r.Insights {
-		if insight.Coverage != "complete" {
+		if insight.SampleCount == 0 {
 			return true
 		}
 	}

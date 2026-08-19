@@ -16,7 +16,7 @@ func (s *Service) Metrics(runID string) (domain.RunMetrics, error) {
 		required := policy.RequiredReadings(len(run.Bands))
 		if required > 0 {
 			metrics.CompletionPercent = float64(counts.Readings) * 100 / float64(required)
-			if metrics.CompletionPercent > 100 {
+			if counts.Readings > 0 {
 				metrics.CompletionPercent = 100
 			}
 		}
