@@ -2,6 +2,7 @@ package service
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/1260124186-cc/spectral-calibration-hub/internal/domain"
 )
@@ -24,6 +25,14 @@ func (s *Service) PlanProgress(runID string) (domain.PlanProgress, error) {
 		return domain.PlanProgress{}, err
 	}
 	return plan.Progress(s.store.ListReadings(runID, "")), nil
+}
+
+func (s *Service) ObservationFitsPlan(runID string, observed time.Time) (bool, error) {
+	plan, err := s.CollectionPlan(runID)
+	if err != nil {
+		return false, err
+	}
+	return plan.AcceptsObservation(observed), nil
 }
 
 func (s *Service) NextCollectionSlot(runID string) (domain.CollectionSlot, error) {

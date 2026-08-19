@@ -49,6 +49,10 @@ func SlotTime(run CalibrationRun, bandCount, samplesPerBand, bandIndex, ordinal 
 
 func (p CollectionPlan) ExpectedReadings() int { return len(p.Slots) }
 
+func (p CollectionPlan) AcceptsObservation(observed time.Time) bool {
+	return !observed.Before(p.WindowStart) && !observed.After(p.WindowEnd)
+}
+
 func (p CollectionPlan) Bands() []string {
 	unique := map[string]bool{}
 	for _, slot := range p.Slots {

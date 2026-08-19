@@ -70,7 +70,7 @@ func validateReadingInput(run domain.CalibrationRun, detector domain.Detector, i
 	if input.ObservedAt.IsZero() {
 		return fmt.Errorf("observed_at is required")
 	}
-	if !run.IsNearWindow(input.ObservedAt) {
+	if !run.ContainsObservation(input.ObservedAt) {
 		return fmt.Errorf("observed_at must be within the observation window margin")
 	}
 	if detector.RunID != run.ID {
