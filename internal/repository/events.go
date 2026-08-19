@@ -24,7 +24,12 @@ func (s *Store) ListEvents(runID string) []domain.AuditEvent {
 			}
 		}
 	})
-	sort.Slice(result, func(i, j int) bool { return result[i].OccurredAt.Before(result[j].OccurredAt) })
+	sort.Slice(result, func(i, j int) bool {
+		if result[i].OccurredAt.Equal(result[j].OccurredAt) {
+			return result[i].ID > result[j].ID
+		}
+		return result[i].OccurredAt.Before(result[j].OccurredAt)
+	})
 	return result
 }
 
